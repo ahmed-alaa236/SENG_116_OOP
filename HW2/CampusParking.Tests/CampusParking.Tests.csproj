@@ -22,4 +22,8 @@
     <ProjectReference Include="..\CampusParking\CampusParking.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="HW2Part*.cs" />
+  </ItemGroup>
+
 </Project>
