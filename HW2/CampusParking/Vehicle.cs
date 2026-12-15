@@ -27,5 +27,16 @@ public class Vehicle
     protected virtual string? KindTag => null;
     public virtual decimal FeeFactor => 1m;
 
-    public string Describe() => $"{Owner} / {Plate}";
+    public string Describe()
+    {
+        string description = $"{Owner} / {Plate}";
+        if (KindTag == null)
+        {
+            return description;
+        }
+
+        return $"{description} / {KindTag}";
+    }
+
+    public override string ToString() => Describe();
 }

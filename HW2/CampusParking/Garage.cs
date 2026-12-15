@@ -127,6 +127,8 @@ public class Garage
         return $"{Name}: {FreeSpotCount()} of {Capacity} spots free";
     }
 
+    public override string ToString() => Describe();
+
     private bool Owns(ParkingSpot spot)
     {
         int number = spot.Number;

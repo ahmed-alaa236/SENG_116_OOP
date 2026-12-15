@@ -48,4 +48,6 @@ public class ParkingSpot
 
         return $"P{Number} [{occupant.Plate}]";
     }
+
+    public override string ToString() => Describe();
 }
