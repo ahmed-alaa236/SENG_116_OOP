@@ -24,5 +24,8 @@ public class Vehicle
     public static string NormalizePlate(string plate) =>
         plate.Trim().ToUpperInvariant().Replace(" ", "");
 
+    protected virtual string? KindTag => null;
+    public virtual decimal FeeFactor => 1m;
+
     public string Describe() => $"{Owner} / {Plate}";
 }
