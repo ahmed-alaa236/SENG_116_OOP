@@ -116,7 +116,10 @@ public class Garage
         }
 
         int stayMinutes = minute - ticket.EntryMinute;
-        decimal fee = Tariff.FeeFor(stayMinutes);
+        decimal fee = Math.Round(
+            Tariff.FeeFor(stayMinutes) * ticket.Vehicle.FeeFactor,
+            2,
+            MidpointRounding.AwayFromZero);
         ticket.Spot.Leave();
         ticket.Close(fee);
         return fee;
