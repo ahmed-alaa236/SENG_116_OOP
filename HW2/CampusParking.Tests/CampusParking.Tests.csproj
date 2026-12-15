@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="HW2PartBTests.cs;HW2PartCTests.cs" />
+    <Compile Remove="HW2PartCTests.cs" />
   </ItemGroup>
 
 </Project>
