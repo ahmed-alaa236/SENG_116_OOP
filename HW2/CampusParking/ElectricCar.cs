@@ -7,6 +7,9 @@ public sealed class ElectricCar : Car
 
     public int BatteryKWh { get; }
 
+    protected override string? KindTag => $"electric car, {BatteryKWh} kWh";
+    public override decimal FeeFactor => 0.70m;
+
     public ElectricCar(string plate, string owner, int batteryKWh) : base(plate, owner)
     {
         if (batteryKWh < MinBatteryKWh || batteryKWh > MaxBatteryKWh)
