@@ -6,12 +6,17 @@ public class Garage
     private long nextTicketNumber = 301;
 
     public string Name { get; }
+    public PricingPolicy Pricing { get; }
     public int Capacity
     {
         get { return spots.Length; }
     }
 
-    public Garage(string name, int capacity)
+    public Garage(string name, int capacity) : this(name, capacity, new StandardPricing())
+    {
+    }
+
+    public Garage(string name, int capacity, PricingPolicy pricing)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -23,7 +28,13 @@ public class Garage
             throw new ArgumentOutOfRangeException(nameof(capacity));
         }
 
+        if (pricing == null)
+        {
+            throw new ArgumentNullException(nameof(pricing));
+        }
+
         Name = name;
+        Pricing = pricing;
         spots = new ParkingSpot[capacity];
         for (int i = 0; i < spots.Length; i++)
         {
